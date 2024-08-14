@@ -226,9 +226,9 @@ scan_file(File, Model, Options) ->
       try 
         scan(Bin, Model, Options)
       catch
-        throw:Reason -> {error, Reason};
-        exit:Reason -> throw({'EXIT',Reason});
-        error:Reason -> throw({'EXIT',{Reason,erlang:get_stacktrace()}})
+        throw:Reason:_  -> {error, Reason};
+        exit:Reason:_   -> throw({'EXIT', Reason});
+        error:Reason:Stacktrace -> throw({'EXIT',{Reason, erlang:display(Stacktrace)}})
       end;
     Error ->
       Error

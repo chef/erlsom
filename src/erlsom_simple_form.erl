@@ -88,8 +88,8 @@ callback(Event, State) ->
         exit(Message)
     end
   catch
-    error:Reason -> throwError(error, {Reason,erlang:get_stacktrace()}, Event, State);
-    Class:Exception -> throwError(Class, Exception, Event, State)
+    error:Reason:Stacktrace -> throwError(error, {Reason, erlang:display(Stacktrace)}, Event, State);
+    Class:Exception:_       -> throwError(Class, Exception, Event, State)
   end.
   
 %% Stack contains the tree that is growing as the elements come in.
